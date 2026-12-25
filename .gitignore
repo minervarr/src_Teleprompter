@@ -1,0 +1,13 @@
+build/
+build-*/
+build_*/
+*.pyz
+__pycache__/
+*.pyc
+recordings/
+*.ppm
+.teleprompter-*
+prototype/.venv/
+keystore.properties
+*.jks
+compile_commands.json
