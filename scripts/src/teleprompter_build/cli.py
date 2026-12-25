@@ -40,14 +40,14 @@ def build_parser() -> argparse.ArgumentParser:
         dest="build_type",
         action="store_const",
         const="Debug",
-        help="Debug build into build/ (default; tests included)",
+        help="Debug build into build/ (default)",
     )
     parser.add_argument(
         "--release",
         dest="build_type",
         action="store_const",
         const="Release",
-        help="Release build into build_release/ (no tests)",
+        help="Release build into build_release/",
     )
     parser.add_argument(
         "--ninja",
@@ -66,7 +66,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--no-gui",
         dest="gui",
         action="store_false",
-        help="build only the portable core and tests",
+        help="build only the portable core",
     )
     parser.add_argument(
         "--dry-run",
@@ -100,7 +100,7 @@ def _version_or_unknown() -> str:
     try:
         return paths.version(paths.find_repo_root())
     except BuildError:
-        return "unknown (run inside the Teleprompter checkout)"
+        return "unknown (run inside the src_TeleprompterVk checkout)"
 
 
 def _resolve_command(
@@ -184,13 +184,13 @@ def run_command(args: argparse.Namespace, extra: Sequence[str]) -> int:
     if gui:
         ui.ok(f"\nDone: {paths.display(root, binary)}")
     elif debug:
-        ui.ok("\nDone: core + tests (no GUI)")
+        ui.ok("\nDone: core (no GUI)")
     else:
-        ui.ok("\nDone: core (no GUI, no tests in Release)")
+        ui.ok("\nDone: core (no GUI)")
     if debug:
         ui.note(
-            f"  test: ctest --test-dir {paths.display(root, build_path)} "
-            "--output-on-failure"
+            "  tests: live in test_TeleprompterVk; configure it with "
+            "-DTPVK_SRC_DIR pointing at this repository and run ctest there"
         )
     if not gui:
         ui.note(
