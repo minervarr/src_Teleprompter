@@ -6,8 +6,11 @@ add_library(teleprompter_core STATIC
 
 target_include_directories(teleprompter_core PUBLIC include)
 target_compile_features(teleprompter_core PUBLIC cxx_std_17)
-target_compile_definitions(teleprompter_core PUBLIC
-    TP_SAMPLE_PATH="${PROJECT_SOURCE_DIR}/samples/test-script.txt")
+# The sample script is a developer convenience and lives in test-teleprompter, not here. A
+# consumer that wants it loaded by default passes -DTP_SAMPLE_PATH=<file>; otherwise none is.
+if(TP_SAMPLE_PATH)
+    target_compile_definitions(teleprompter_core PUBLIC TP_SAMPLE_PATH="${TP_SAMPLE_PATH}")
+endif()
 target_link_libraries(teleprompter_core PUBLIC pthread)
 
 if(MSVC)

@@ -30,11 +30,6 @@ add_custom_target(teleprompter_assets ALL
             $<TARGET_FILE_DIR:teleprompter>/assets
     COMMAND ${CMAKE_COMMAND} -E make_directory
             $<TARGET_FILE_DIR:teleprompter>/fonts
-    COMMAND ${CMAKE_COMMAND} -E make_directory
-            $<TARGET_FILE_DIR:teleprompter>/samples
-    COMMAND ${CMAKE_COMMAND} -E copy_if_different
-            ${PROJECT_SOURCE_DIR}/samples/test-script.txt
-            $<TARGET_FILE_DIR:teleprompter>/samples/test-script.txt
     COMMAND ${CMAKE_COMMAND} -E copy_directory
             ${CMAKE_BINARY_DIR}/assets $<TARGET_FILE_DIR:teleprompter>/assets
     COMMAND ${CMAKE_COMMAND} -E copy_directory
