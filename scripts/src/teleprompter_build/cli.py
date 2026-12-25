@@ -100,7 +100,7 @@ def _version_or_unknown() -> str:
     try:
         return paths.version(paths.find_repo_root())
     except BuildError:
-        return "unknown (run inside the src_TeleprompterVk checkout)"
+        return "unknown (run inside the src-teleprompter checkout)"
 
 
 def _resolve_command(
@@ -189,7 +189,7 @@ def run_command(args: argparse.Namespace, extra: Sequence[str]) -> int:
         ui.ok("\nDone: core (no GUI)")
     if debug:
         ui.note(
-            "  tests: live in test_TeleprompterVk; configure it with "
+            "  tests: live in test-teleprompter; configure it with "
             "-DTPVK_SRC_DIR pointing at this repository and run ctest there"
         )
     if not gui:

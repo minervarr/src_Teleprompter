@@ -4,16 +4,16 @@
 # camera with ffmpeg without ever putting the script in the video. Install it
 # and open "Teleprompter" from the application menu.
 #
-# Source is the local checkout of src_TeleprompterVk; its engines (src_VkCanvasLbLaw,
-# src_VulkanFontEngine, src_VkCompute) must be siblings of it:
-#     TP_SRC=/path/to/src_TeleprompterVk makepkg -f
+# Source is the local checkout of src-teleprompter; its engines (src-vulkan-canvas-engine,
+# src-vulkan-font-engine, src-vulkan-compute-engine) must be siblings of it:
+#     TP_SRC=/path/to/src-teleprompter makepkg -f
 # (default: two directories above this file, i.e. the repository root).
 pkgname=teleprompter-vk
 pkgver=0.1.0
 pkgrel=1
 pkgdesc="Vulkan/Wayland teleprompter with clean ffmpeg camera recording"
 arch=('x86_64')
-url="https://github.com/minervarr/src_TeleprompterVk"
+url="https://github.com/minervarr/src-teleprompter"
 license=('AGPL3')
 depends=('vulkan-icd-loader' 'wayland' 'libxkbcommon' 'ffmpeg')
 makedepends=('cmake' 'ninja' 'pkgconf' 'slang' 'vulkan-headers' 'wayland-protocols')
