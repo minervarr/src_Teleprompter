@@ -6,7 +6,7 @@ add_library(teleprompter_core STATIC
 
 target_include_directories(teleprompter_core PUBLIC include)
 target_compile_features(teleprompter_core PUBLIC cxx_std_17)
-# The sample script is a developer convenience and lives in test-teleprompter, not here. A
+# The sample script is a developer convenience and lives in test_Teleprompter, not here. A
 # consumer that wants it loaded by default passes -DTP_SAMPLE_PATH=<file>; otherwise none is.
 if(TP_SAMPLE_PATH)
     target_compile_definitions(teleprompter_core PUBLIC TP_SAMPLE_PATH="${TP_SAMPLE_PATH}")
