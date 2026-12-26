@@ -11,3 +11,7 @@ prototype/.venv/
 keystore.properties
 *.jks
 compile_commands.json
+
+# clangd / tooling output
+.clangd
+.cache/

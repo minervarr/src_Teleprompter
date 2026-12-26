@@ -1,0 +1,28 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage[margin=2.2cm]{geometry}\usepackage{enumitem}
+\newcommand{\code}[1]{\texttt{#1}}
+\title{ESSENCE --- src\_Teleprompter}\author{Minervarr}\date{2026-12-26}
+\begin{document}\maketitle
+\section{What the essential code is}
+A single-user teleprompter. A Vulkan window draws a timed score (words and comments with durations) while \code{ffmpeg}, in a subprocess, records the camera and microphone. The script is never composited into the recording. Two parts:
+\begin{itemize}[nosep]
+\item \textbf{Core} (\code{include/teleprompter/}, \code{src/}): portable C++17 library \code{teleprompter\_core}: script parser and timeline, colours, recents cache, settings, recorder (builds and supervises the \code{ffmpeg} process). No Vulkan, no Wayland.
+\item \textbf{GUI} (\code{gui/}, \code{assets/fonts/}): the application window and its pages, word wrapping, glyph placement and font presets, written against the \code{AppView}/\code{Host} seam of the \code{vk\_canvas} framework. By the default boundary of the workspace (the GUI of an application is the same on desktop and phone) the GUI is essential and shared; platform-specific host code is not.
+\end{itemize}
+\code{manifest.json} holds the single version number read by \code{CMakeLists.txt}. \code{CMakeLists.txt} configures standalone: \code{-DTP\_BUILD\_GUI=OFF} builds only the core and needs no engine, Vulkan, Wayland or \code{slangc}; the default also builds the \code{teleprompter} executable.
+
+\section{What is deliberately NOT inside}
+Build and run scripts, the Python build front end, packaging (PKGBUILD), the Python prototype, sample scripts, tests and the Python port: all live in \code{test\_Teleprompter}. Manuals, roadmap and agent guidance: \code{doc\_Teleprompter}. No \code{core/} wrapper folder: the whole repository is the essential part. Personal settings (recents, font preference) are runtime state under \code{\$XDG\_STATE\_HOME/teleprompter}, never source.
+
+\section{What a platform repo must provide}
+Today only Linux/Wayland exists. When a real public application is released, \code{src\_linux\_Teleprompter} will contain this repository as a submodule and provide the build and run scripts, the \code{.desktop} file and icon, the package (\code{.zst}) and the Wayland/window glue. An Android repo would provide the host activity and the camera/microphone capture, since \code{ffmpeg} recording is Linux-only. No platform repo exists yet and none is created before a public application is ready.
+
+\section{Libraries}
+The engines are expected as siblings (override with \code{-DVK\_CANVAS\_DIR}, \code{-DFONT\_ENGINE\_DIR}, \code{-DVKC\_DIR}): \code{src\_VkCanvasLbLaw} (canvas, text, UI, \code{app\_shell}, Wayland), \code{src\_VulkanFontEngine} (text passes) and optionally \code{src\_VkCompute}. They are needed only by the GUI. Decision pending: turn them into submodules named exactly like their repositories once those libraries finish their own refactor (see the roadmap).
+
+\section{Embedding}
+Another application links \code{teleprompter\_core} (\code{add\_subdirectory} of this repository with \code{-DTP\_BUILD\_GUI=OFF}, include \code{teleprompter/*.hh}) to reuse the script format and the recorder, or builds the full tree to get the window. The optional default sample script is injected with \code{-DTP\_SAMPLE\_PATH=<file>}.
+
+\section{Fonts}
+\code{assets/fonts}: New Computer Modern (UI and mono) and OpenDyslexic (SIL OFL, \code{OFL.txt} included). Licence text of New Computer Modern (GUST) is not yet bundled: proposal.
+\end{document}
