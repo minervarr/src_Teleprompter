@@ -58,18 +58,10 @@ endif()
 set(VK_CANVAS_DIR   "${_tp_vkc}"  CACHE PATH "src_VulkanCanvas checkout (submodule third_party/src_VulkanCanvas)")
 set(FONT_ENGINE_DIR "${_tp_font}" CACHE PATH "src_VulkanFontEngine checkout (bundled by the canvas submodule)")
 set(APP_SHELL_DIR   "${VK_CANVAS_DIR}/app_shell" CACHE PATH "app_shell source root (inside src_VulkanCanvas)")
-# Linux (Wayland) glue is not part of the canvas repo any more: copy of test_VulkanCanvas/glue/linux (recipe in
-# doc_VulkanCanvas). A future src_linux_Teleprompter keeps its own copy and sets TP_LINUX_GLUE_DIR.
-set(TP_LINUX_GLUE_DIR "${MINERVARR_ROOT}/test_VulkanCanvas/glue/linux" CACHE PATH "Wayland glue of the canvas engine (glue/linux)")
-
 # A core-only build (TP_BUILD_GUI=OFF) must not need the sibling engines, the
 # Vulkan loader, Wayland or slangc: it exists so `core` and its tests can be
 # built on a machine that has none of them.
 if(TP_BUILD_GUI)
-    if(WIN32 OR ANDROID)
-        message(FATAL_ERROR "The first teleprompter slice is Linux/Wayland.")
-    endif()
-
     # What this application tells its shell.
     set(APP_SHELL_STATE_HOME ".local/state/teleprompter" CACHE STRING "" FORCE)
     set(APP_SHELL_APP_NAME "teleprompter" CACHE STRING "" FORCE)
@@ -83,8 +75,6 @@ if(TP_BUILD_GUI)
     # includes a generated legibility header; the prompter derives its own
     # monitor-height scale, so there is nothing to generate here.
     add_subdirectory("${APP_SHELL_DIR}" "${CMAKE_BINARY_DIR}/app_shell_build")
-
-    add_subdirectory("${TP_LINUX_GLUE_DIR}" "${CMAKE_BINARY_DIR}/vk_canvas_linux_build")
 
     include("${VK_CANVAS_DIR}/cmake/VceShaders.cmake")
     if(NOT EXISTS "${VCE_SLANGC}")
