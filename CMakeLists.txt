@@ -41,26 +41,26 @@ endif()
 # ---------------------------------------------------------------------------
 # First-party framework: vk_canvas (canvas, text, UI, app_shell) and, bundled inside it, the font engine.
 # ---------------------------------------------------------------------------
-# Bundled as the submodule third_party/src_VkCanvasLbLaw (git submodule update --init --recursive: the canvas
+# Bundled as the submodule third_party/src_VulkanCanvas (git submodule update --init --recursive: the canvas
 # itself bundles src_VulkanFontEngine, so there is one copy of it). Without the submodule the siblings
-# ../src_VkCanvasLbLaw and ../src_VulkanFontEngine are used. Override with -DVK_CANVAS_DIR=... -DFONT_ENGINE_DIR=...
+# ../src_VulkanCanvas and ../src_VulkanFontEngine are used. Override with -DVK_CANVAS_DIR=... -DFONT_ENGINE_DIR=...
 get_filename_component(MINERVARR_ROOT "${CMAKE_CURRENT_LIST_DIR}/.." ABSOLUTE)
-if(EXISTS "${CMAKE_CURRENT_LIST_DIR}/third_party/src_VkCanvasLbLaw/CMakeLists.txt")
-    set(_tp_vkc "${CMAKE_CURRENT_LIST_DIR}/third_party/src_VkCanvasLbLaw")
+if(EXISTS "${CMAKE_CURRENT_LIST_DIR}/third_party/src_VulkanCanvas/CMakeLists.txt")
+    set(_tp_vkc "${CMAKE_CURRENT_LIST_DIR}/third_party/src_VulkanCanvas")
 else()
-    set(_tp_vkc "${MINERVARR_ROOT}/src_VkCanvasLbLaw")
+    set(_tp_vkc "${MINERVARR_ROOT}/src_VulkanCanvas")
 endif()
 if(EXISTS "${_tp_vkc}/src_VulkanFontEngine/CMakeLists.txt")
     set(_tp_font "${_tp_vkc}/src_VulkanFontEngine")
 else()
     set(_tp_font "${MINERVARR_ROOT}/src_VulkanFontEngine")
 endif()
-set(VK_CANVAS_DIR   "${_tp_vkc}"  CACHE PATH "src_VkCanvasLbLaw checkout (submodule third_party/src_VkCanvasLbLaw)")
+set(VK_CANVAS_DIR   "${_tp_vkc}"  CACHE PATH "src_VulkanCanvas checkout (submodule third_party/src_VulkanCanvas)")
 set(FONT_ENGINE_DIR "${_tp_font}" CACHE PATH "src_VulkanFontEngine checkout (bundled by the canvas submodule)")
-set(APP_SHELL_DIR   "${VK_CANVAS_DIR}/app_shell" CACHE PATH "app_shell source root (inside src_VkCanvasLbLaw)")
-# Linux (Wayland) glue is not part of the canvas repo any more: copy of test_VkCanvasLbLaw/glue/linux (recipe in
-# doc_VkCanvasLbLaw). A future src_linux_Teleprompter keeps its own copy and sets TP_LINUX_GLUE_DIR.
-set(TP_LINUX_GLUE_DIR "${MINERVARR_ROOT}/test_VkCanvasLbLaw/glue/linux" CACHE PATH "Wayland glue of the canvas engine (glue/linux)")
+set(APP_SHELL_DIR   "${VK_CANVAS_DIR}/app_shell" CACHE PATH "app_shell source root (inside src_VulkanCanvas)")
+# Linux (Wayland) glue is not part of the canvas repo any more: copy of test_VulkanCanvas/glue/linux (recipe in
+# doc_VulkanCanvas). A future src_linux_Teleprompter keeps its own copy and sets TP_LINUX_GLUE_DIR.
+set(TP_LINUX_GLUE_DIR "${MINERVARR_ROOT}/test_VulkanCanvas/glue/linux" CACHE PATH "Wayland glue of the canvas engine (glue/linux)")
 
 # A core-only build (TP_BUILD_GUI=OFF) must not need the sibling engines, the
 # Vulkan loader, Wayland or slangc: it exists so `core` and its tests can be
